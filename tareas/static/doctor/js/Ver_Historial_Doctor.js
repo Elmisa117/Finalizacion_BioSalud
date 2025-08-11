@@ -1,0 +1,3 @@
+function imprimirHistorial() {
+    window.print();
+}

@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil del Paciente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'doctor/css/PerfilPacienteDoctor.css' %}" />
+    <style>
+        body {
+            background-image: url("{% static 'img/fondo_clinica.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<div class="perfil-container">
+
+    <!-- 🔙 Botones Regresar y Menú -->
+    <div class="header-botones">
+        <div class="boton-regresar">
+            <a href="{% url 'ver_pacientes' %}">
+                <img src="{% static 'img/regresar.png' %}" alt="Regresar"> Regresar
+            </a>
+        </div>
+        <div class="boton-menu">
+            <a href="{% url 'menu_doctor' %}">
+                <img src="{% static 'img/Menu.png' %}" alt="Menú">
+            </a>
+        </div>
+    </div>
+
+    <!-- Encabezado -->
+    <div class="perfil-header">
+        <h1>👤 Perfil del Paciente</h1>
+        <div class="botones-superiores">
+            <a href="{% url 'historial_paciente' paciente.pacienteid %}" class="btn">Historial</a>
+        </div>
+    </div>
+
+    <!-- Información del paciente -->
+    <div class="info-paciente">
+        <div><strong>ID del Paciente:</strong> {{ paciente.pacienteid }}</div>
+        <div><strong>Nombre Completo:</strong> {{ paciente.nombres }} {{ paciente.apellidos }}</div>
+        <div><strong>Documento:</strong> {{ paciente.tipodocumento }} - {{ paciente.numerodocumento }}</div>
+        <div><strong>Fecha de Nacimiento:</strong> {{ paciente.fechanacimiento }}</div>
+        <div><strong>Edad:</strong> {{ paciente.edad }} años</div>
+        <div><strong>Género:</strong>
+            {% if paciente.genero == 'M' %}Masculino
+            {% elif paciente.genero == 'F' %}Femenino
+            {% else %}No especificado
+            {% endif %}
+        </div>
+        <div><strong>Dirección:</strong> {{ paciente.direccion }}</div>
+        <div><strong>Teléfono:</strong> {{ paciente.telefono }}</div>
+        <div><strong>Contacto Emergencia:</strong> {{ paciente.nombre_contacto_emergencia }}</div>
+        <div><strong>Tel. Emergencia:</strong> {{ paciente.telefono_contacto_emergencia }}</div>
+        <div><strong>Parentesco:</strong> {{ paciente.parentesco_contacto_emergencia }}</div>
+        <div><strong>Email:</strong> {{ paciente.email }}</div>
+        <div><strong>Grupo Sanguíneo:</strong> {{ paciente.gruposanguineo }}</div>
+        <div><strong>Alergias:</strong> {{ paciente.alergias }}</div>
+        <div><strong>Observaciones:</strong> {{ paciente.observaciones }}</div>
+        <div><strong>Enfermedades de Base:</strong> {{ paciente.enfermedades_base }}</div>
+        <div><strong>Idioma Principal:</strong> {{ paciente.idioma_principal }}</div>
+    </div>
+
+    <!-- Fichas clínicas recientes -->
+    <div class="fichas-container">
+        <h2>📝 Fichas Clínicas Del Paciente</h2>
+        {% if fichas_recientes %}
+            <table class="tabla-fichas">
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Motivo</th>
+                        <th>Tipo de Atención</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ficha in fichas_recientes %}
+                        <tr>
+                            <td>{{ ficha.pacienteid.nombres }} {{ ficha.pacienteid.apellidos }}</td>
+                            <td>{{ ficha.motivoconsulta }}</td>
+                            <td>{{ ficha.tipoatencion }}</td>
+                            <td>{{ ficha.estado }}</td>
+                            <td>
+                                <a href="{% url 'crear_consulta_doctor' ficha.pacienteid.pacienteid %}" class="btn-accion">Consulta</a>
+                                {% if ficha.consulta %}
+                                    <a href="{% url 'crear_receta_doctor' ficha.consulta.consultaid %}" class="btn-accion">Crear Receta</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="color: #fff; margin-top: 10px;">No hay fichas clínicas registradas en las últimas 24 horas.</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>

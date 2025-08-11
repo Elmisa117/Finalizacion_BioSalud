@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+body, html {
+    font-family: 'Roboto', sans-serif;
+    background-color: #000;
+    margin: 0;
+}
+
+/* Contenedor principal */
+.historial-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Barra de botones alineados */
+.barra-botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.btn-volver,
+.btn-menu {
+    display: flex;
+    align-items: center;
+    background-color: #0369a1;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.btn-volver:hover,
+.btn-menu:hover {
+    background-color: #f1b902;
+}
+
+.btn-volver img,
+.btn-menu img {
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+}
+
+/* Título centrado */
+.titulo-historial {
+    text-align: center;
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+/* Datos del paciente */
+.datos-paciente {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.datos-paciente p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* Filtro de fechas */
+.filtro-fechas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.filtro-fechas label {
+    font-weight: bold;
+    color: #e0f2f1;
+}
+
+.filtro-fechas input[type="date"] {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+}
+
+.filtro-fechas button {
+    background-color: #10b981;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.filtro-fechas button:hover {
+    background-color: #059669;
+}
+
+/* Tabla */
+.tabla-fichas {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.tabla-fichas th {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.tabla-fichas td {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: white;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Botón acción */
+.btn-historial {
+    background-color: #3b82f6;
+    color: white;
+    padding: 6px 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.btn-historial:hover {
+    background-color: #1d4ed8;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .barra-botones {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .titulo-historial {
+        font-size: 24px;
+    }
+
+    .filtro-fechas {
+        flex-direction: column;
+    }
+
+    .tabla-fichas th,
+    .tabla-fichas td {
+        font-size: 14px;
+    }
+
+    .historial-container {
+        padding: 20px;
+        margin: 20px;
+    }
+}

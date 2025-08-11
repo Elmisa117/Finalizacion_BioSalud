@@ -1,0 +1,143 @@
+/* Contenedor principal */
+.contenedor-historial {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* 🔝 Contenedor de botones superiores */
+.header-botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Botón Regresar */
+.boton-regresar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease;
+}
+
+.boton-regresar a:hover {
+    background-color: #0056b3;
+}
+
+.boton-regresar img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Botón Menú */
+.boton-menu a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: rgba(0, 123, 255, 0.1);
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-menu a:hover {
+    background-color: rgba(0, 123, 255, 0.25);
+    transform: scale(1.05);
+}
+
+.boton-menu img {
+    width: 30px;
+    height: 30px;
+}
+
+/* Secciones principales */
+.cabecera-paciente,
+.personal-responsable,
+.ficha-clinica,
+.historial-atenciones {
+    background-color: #f8f9fc;
+    border: 1px solid #ccd1d9;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Títulos de sección */
+.cabecera-paciente h2,
+.personal-responsable h2,
+.ficha-clinica h2,
+.historial-atenciones h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 6px;
+}
+
+/* Párrafos de datos */
+p {
+    margin: 6px 0;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* Subsecciones del historial */
+.consulta-item,
+.hospitalizacion-item {
+    background-color: #ffffff;
+    padding: 18px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Subtítulos internos */
+.historial-atenciones h3 {
+    color: #0069d9;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* Lista de servicios (si existiera) */
+ul {
+    padding-left: 25px;
+    margin-top: 8px;
+}
+
+ul li {
+    list-style-type: disc;
+    margin-bottom: 5px;
+}
+
+/* Responsividad */
+@media screen and (max-width: 768px) {
+    .contenedor-historial {
+        padding: 15px;
+    }
+
+    .header-botones {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .boton-regresar a,
+    .boton-menu a {
+        width: 100%;
+        justify-content: center;
+    }
+}

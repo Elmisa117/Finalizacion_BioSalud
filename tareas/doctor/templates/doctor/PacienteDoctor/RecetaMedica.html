@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Receta Médica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'doctor/css/RecetaMedica.css' %}" />
+    <style>
+        body {
+            background-image: url("{% static 'img/fondo_clinica.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+<div class="receta-container">
+
+    <!-- Botón Regresar -->
+    <div class="boton-volver">
+        <a href="{% url 'perfil_paciente_doctor' paciente.pacienteid %}" class="btn-volver">
+            <img src="{% static 'img/regresar.png' %}" alt="Regresar">
+            Regresar
+        </a>
+    </div>
+
+    <!-- Encabezado de la Receta -->
+    <div class="receta-header">
+        <div class="logo-clinica">
+            <img src="{% static 'img/Logo.png' %}" alt="Logo Clínica">
+        </div>
+        <div class="titulo-receta">
+            <h1>RECETA MÉDICA</h1>
+        </div>
+    </div>
+
+    <!-- Información de la Clínica -->
+    <div class="info-clinica-texto">
+        <p><strong>Receta N°:</strong> {% if receta_existente %}{{ receta_existente.recetaid }}{% else %}Pendiente{% endif %}</p>
+        <p><strong>Dirección de la Clínica:</strong> Yapacaní</p>
+        <p><strong>Teléfono:</strong> 64454120</p>
+        <p><strong>Fecha:</strong> {{ fecha_actual }}</p>
+    </div>
+
+    <!-- Información del Paciente -->
+    <div class="info-paciente-receta">
+        <h3>DATOS DEL PACIENTE</h3>
+        <div class="paciente-datos">
+            <div class="datos-izquierda">
+                <p><strong>Nombre Completo:</strong> {{ paciente.nombres }} {{ paciente.apellidos }}</p>
+            </div>
+        </div>
+    </div>
+
+    {% if receta_existente %}
+        <!-- Mostrar receta existente -->
+        <div class="receta-existente">
+            <h3>💊 MEDICAMENTOS RECETADOS</h3>
+            {% if detalles_receta %}
+                <div class="medicamentos-lista">
+                    {% for detalle in detalles_receta %}
+                        <div class="medicamento-item">
+                            <div class="medicamento-nombre">
+                                <strong>{{ forloop.counter }}. {{ detalle.medicamento }}</strong>
+                            </div>
+                            <div class="medicamento-detalles">
+                                {% if detalle.dosis %}<p><strong>Dosis:</strong> {{ detalle.dosis }}</p>{% endif %}
+                                {% if detalle.frecuencia %}<p><strong>Frecuencia:</strong> {{ detalle.frecuencia }}</p>{% endif %}
+                                {% if detalle.duracion %}<p><strong>Duración:</strong> {{ detalle.duracion }}</p>{% endif %}
+                                {% if detalle.observaciones %}<p><strong>Observaciones:</strong> {{ detalle.observaciones }}</p>{% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if receta_existente.indicaciones_generales %}
+                <div class="indicaciones-generales">
+                    <h4>📋 INDICACIONES GENERALES</h4>
+                    <p>{{ receta_existente.indicaciones_generales }}</p>
+                </div>
+            {% endif %}
+
+            <div class="botones-receta">
+                <button onclick="window.print()" class="btn-imprimir">🖨️ Imprimir Receta</button>
+                <a href="{% url 'perfil_paciente_doctor' paciente.pacienteid %}" class="btn-volver-perfil">Volver al Perfil</a>
+            </div>
+        </div>
+    {% else %}
+        <!-- Formulario para crear nueva receta -->
+        <div class="formulario-receta">
+            <h3>💊 CREAR NUEVA RECETA</h3>
+
+            <form method="POST" id="recetaForm">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="indicaciones_generales">Indicaciones Generales:</label>
+                    <textarea name="indicaciones_generales" id="indicaciones_generales" rows="3" placeholder="Indicaciones generales para el paciente (reposo, dieta, cuidados especiales, etc.)"></textarea>
+                </div>
+
+                <h4>Medicamentos a Recetar</h4>
+                <div id="medicamentos-container">
+                    <div class="medicamento-form">
+                        <div class="medicamento-numero">Medicamento #1</div>
+                        <input type="text" name="medicamento[]" placeholder="Nombre del medicamento" required>
+                        <div class="medicamento-detalles-form">
+                            <input type="text" name="dosis[]" placeholder="Dosis (ej: 500mg, 1 comprimido)">
+                            <input type="text" name="frecuencia[]" placeholder="Frecuencia (ej: cada 8 horas)">
+                            <input type="text" name="duracion[]" placeholder="Duración (ej: 7 días)">
+                        </div>
+                        <textarea name="observaciones[]" rows="2" placeholder="Observaciones específicas para este medicamento"></textarea>
+                        <button type="button" class="btn-eliminar" onclick="eliminarMedicamento(this)">Eliminar</button>
+                    </div>
+                </div>
+
+                <div class="botones-formulario">
+                    <button type="button" class="btn-agregar" onclick="agregarMedicamento()">+ Agregar Medicamento</button>
+                    <button type="submit" class="btn-crear-receta">✅ Crear Receta</button>
+                </div>
+            </form>
+        </div>
+    {% endif %}
+
+    <!-- Pie de la Receta -->
+    <div class="pie-receta">
+        <div class="firma-doctor">
+            <div class="linea-firma"></div>
+            <p>Firma y Sello</p>
+            <p>Dr(a). {{ doctor.nombres }} {{ doctor.apellidos }}</p>
+            <p>Registro Médico: {{ doctor.numerodocumento }}</p>
+            <p>Fecha de Emisión: {{ fecha_actual }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- JS separado -->
+<script src="{% static 'doctor/js/RecetaMedica.js' %}"></script>
+</body>
+</html>

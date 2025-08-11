@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial Detallado del Paciente</title>
+    <link rel="stylesheet" href="{% static 'doctor/css/Ver_Historial_Doctor.css' %}">
+    <script src="{% static 'doctor/js/Ver_Historial_Doctor.js' %}" defer></script>
+</head>
+<body>
+<div class="contenedor-historial">
+
+    <!-- Encabezado con botones y logo -->
+    <div class="encabezado-historial">
+        <div class="boton-volver no-print">
+            <a href="{% url 'historial_paciente' ficha.pacienteid.pacienteid %}">
+                <img src="{% static 'img/regresar.png' %}" alt="Regresar">
+            </a>
+        </div>
+
+        <div class="logo-biosalud">
+            <img src="{% static 'img/Logo.png' %}" alt="BIOSALUD">
+            <h1>📋 Historial Detallado</h1>
+        </div>
+
+        <div class="boton-menu no-print">
+            <a href="{% url 'menu_doctor' %}">
+                <img src="{% static 'img/Menu.png' %}" alt="Menú">
+            </a>
+        </div>
+    </div>
+
+    <!-- Botón Imprimir -->
+    <div class="boton-imprimir no-print">
+        <button onclick="imprimirHistorial()">🖨️ Imprimir</button>
+    </div>
+
+    <!-- Datos del Paciente -->
+    <div class="cabecera-paciente">
+        <h2>👤 Datos del Paciente</h2>
+        <div class="fila-datos">
+            <div class="campo"><strong>Nombre Completo:</strong> {{ ficha.pacienteid.nombres }} {{ ficha.pacienteid.apellidos }}</div>
+            <div class="campo"><strong>CI:</strong> {{ ficha.pacienteid.tipodocumento }} {{ ficha.pacienteid.numerodocumento }}</div>
+            <div class="campo"><strong>Fecha de Nacimiento:</strong> {{ ficha.pacienteid.fechanacimiento|date:"d/m/Y" }}</div>
+            <div class="campo"><strong>Edad:</strong> {{ ficha.pacienteid.edad }} años</div>
+            <div class="campo"><strong>Género:</strong> {{ ficha.pacienteid.genero }}</div>
+            <div class="campo"><strong>Teléfono:</strong> {{ ficha.pacienteid.telefono }}</div>
+            <div class="campo"><strong>Dirección:</strong> {{ ficha.pacienteid.direccion }}</div>
+            <div class="campo"><strong>Grupo Sanguíneo:</strong> {{ ficha.pacienteid.gruposanguineo }}</div>
+            <div class="campo"><strong>Alergias:</strong> {{ ficha.pacienteid.alergias }}</div>
+            <div class="campo"><strong>Email:</strong> {{ ficha.pacienteid.email }}</div>
+            <div class="campo"><strong>Observaciones:</strong> {{ ficha.pacienteid.observaciones }}</div>
+        </div>
+    </div>
+
+    <!-- Ficha Clínica -->
+    <div class="ficha-clinica">
+        <h2>📄 Ficha Clínica</h2>
+        <div class="fila-datos">
+            <div class="campo"><strong>Tipo de Atención:</strong> {{ ficha.tipoatencion }}</div>
+            <div class="campo"><strong>Fecha de Apertura:</strong> {{ ficha.fechaapertura|date:"d/m/Y H:i" }}</div>
+            <div class="campo"><strong>Motivo de Consulta:</strong> {{ ficha.motivoconsulta }}</div>
+            <div class="campo"><strong>Diagnóstico Inicial:</strong> {{ ficha.diagnosticoinicial }}</div>
+            <div class="campo"><strong>Antecedentes Personales:</strong> {{ ficha.antecedentespersonales }}</div>
+            <div class="campo"><strong>Antecedentes Familiares:</strong> {{ ficha.antecedentesfamiliares }}</div>
+            <div class="campo"><strong>Tratamiento Sugerido:</strong> {{ ficha.tratamientosugerido }}</div>
+            <div class="campo"><strong>Observaciones:</strong> {{ ficha.observaciones }}</div>
+            <div class="campo"><strong>Estado:</strong> {{ ficha.estado }}</div>
+        </div>
+
+        {% if ficha.signosvitales %}
+        <div class="signos-vitales">
+            <h3>Signos Vitales</h3>
+            <div class="fila-datos">
+                <div class="campo"><strong>TA:</strong> {{ ficha.signosvitales.ta }}</div>
+                <div class="campo"><strong>FC:</strong> {{ ficha.signosvitales.fc }}</div>
+                <div class="campo"><strong>FR:</strong> {{ ficha.signosvitales.fr }}</div>
+                <div class="campo"><strong>Temperatura:</strong> {{ ficha.signosvitales.temp }} °C</div>
+                <div class="campo"><strong>SpO₂:</strong> {{ ficha.signosvitales.spo2 }} %</div>
+            </div>
+        </div>
+        {% else %}
+        <p><strong>Signos Vitales:</strong> No registrados</p>
+        {% endif %}
+    </div>
+
+    <!-- Consultas -->
+    <div class="historial-atenciones">
+        <h2>🩺 Consultas Médicas</h2>
+        {% if consultas %}
+            {% for consulta in consultas %}
+            <div class="consulta-item">
+                <div class="fila-datos">
+                    <div class="campo"><strong>Fecha:</strong> {{ consulta.fechaconsulta|date:"d/m/Y H:i" }}</div>
+                    <div class="campo"><strong>Motivo:</strong> {{ consulta.motivocita }}</div>
+                    <div class="campo"><strong>Diagnóstico:</strong> {{ consulta.diagnostico }}</div>
+                    <div class="campo"><strong>Tratamiento:</strong> {{ consulta.tratamiento }}</div>
+                    <div class="campo"><strong>Observaciones:</strong> {{ consulta.observaciones }}</div>
+                    <div class="campo"><strong>Costo:</strong> Bs. {{ consulta.costo }}</div>
+                    <div class="campo"><strong>Doctor:</strong> {{ consulta.personalid.nombres }} {{ consulta.personalid.apellidos }}</div>
+                    <div class="campo"><strong>Fecha de Registro:</strong> {{ consulta.fecharegistro|date:"d/m/Y H:i" }}</div>
+                </div>
+            </div>
+            <hr>
+            {% endfor %}
+        {% else %}
+            <p>No se encontraron consultas relacionadas a esta ficha.</p>
+        {% endif %}
+    </div>
+
+    <!-- Hospitalizaciones -->
+    <div class="historial-atenciones">
+        <h2>🏥 Hospitalizaciones</h2>
+        {% if hospitalizaciones %}
+            {% for hosp in hospitalizaciones %}
+            <div class="hospitalizacion-item">
+                <div class="fila-datos">
+                    <div class="campo"><strong>Ingreso:</strong> {{ hosp.fechaingreso|date:"d/m/Y H:i" }}</div>
+                    <div class="campo"><strong>Alta:</strong> {% if hosp.fechaalta %}{{ hosp.fechaalta|date:"d/m/Y H:i" }}{% else %}Aún hospitalizado{% endif %}</div>
+                    <div class="campo"><strong>Habitación:</strong> {{ hosp.habitacionid.numero }}</div>
+                    <div class="campo"><strong>Tipo:</strong> {{ hosp.habitacionid.tipohabitacionid.nombre }}</div>
+                    <div class="campo"><strong>Diagnóstico:</strong> {{ hosp.diagnostico }}</div>
+                    <div class="campo"><strong>Tratamiento:</strong> {{ hosp.tratamientoaplicado }}</div>
+                    <div class="campo"><strong>Motivo:</strong> {{ hosp.motivohospitalizacion }}</div>
+                    <div class="campo"><strong>Observaciones:</strong> {{ hosp.observaciones }}</div>
+                    <div class="campo"><strong>Tipo de Alta:</strong> {% if hosp.tipoaltaid %}{{ hosp.tipoaltaid.nombre }}{% else %}No registrado{% endif %}</div>
+                    <div class="campo"><strong>Doctor Responsable:</strong> {{ hosp.personalid.nombres }} {{ hosp.personalid.apellidos }}</div>
+                    <div class="campo"><strong>Estado:</strong> {% if hosp.estado %}Activa{% else %}Inactiva{% endif %}</div>
+                </div>
+            </div>
+            <hr>
+            {% endfor %}
+        {% else %}
+            <p>No se encontraron hospitalizaciones relacionadas a esta ficha.</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>
