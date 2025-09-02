@@ -73,7 +73,7 @@ WSGI_APPLICATION = 'BioSaludCRUD.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'BioSalud_Pro',
+        'NAME': 'BioSalud_web',
         'USER': 'postgres',
         'PASSWORD': '1234',
         'HOST': 'localhost',
